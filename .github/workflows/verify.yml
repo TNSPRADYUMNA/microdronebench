@@ -1,0 +1,22 @@
+name: Verify experiments
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python run.py --epochs 5 --iterations 50 --output runs/ci-smoke
+      - run: python audit_run.py runs/ci-smoke --minimum-accuracy 0.75
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cpu-smoke-report
+          path: runs/ci-smoke
