@@ -29,7 +29,7 @@
     "calibration": 1217,
     "test": 1818
   },
-  "manifest_sha256": "62571088feee5189f260856a471cb99104d4a27ebdcae815cf25031cafcc1b23",
+  "manifest_sha256": "72e722aa5ac5a636247cbd2eb37c2102898661ce32f72a5653e89dc490191f76",
   "python": "3.11.14 (main, Jan 14 2026, 19:28:21) [MSC v.1944 64 bit (AMD64)]",
   "platform": "Windows-10-10.0.26200-SP0",
   "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",

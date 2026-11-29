@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from fetch_data import safe_extract
-from labcore import pareto_flags, split_indices, wilson
+from labcore import pareto_flags, save_json, split_indices, wilson
 from worker import energy_delta
 
 
@@ -44,3 +44,10 @@ def test_zip_traversal_rejected(tmp_path):
         f.writestr("../escape.txt", "bad")
     with pytest.raises(ValueError):
         safe_extract(archive, tmp_path / "images")
+
+
+def test_manifest_bytes_are_platform_independent(tmp_path):
+    path = tmp_path / "manifest.json"
+    save_json(path, [{"path": "Forest/example.jpg", "split": "test"}])
+    assert b"\r" not in path.read_bytes()
+    assert path.read_bytes().endswith(b"\n")
