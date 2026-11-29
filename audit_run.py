@@ -14,6 +14,8 @@ def audit(folder, minimum_accuracy=0.):
     config = json.loads((root / "config.json").read_text())
     manifest = json.loads((root / "manifest.json").read_text())
     assert digest(root / "manifest.json") == config["manifest_sha256"], "Manifest fingerprint changed"
+    if (root / "test.npz").exists():
+        assert digest(root / "test.npz") == config["test_data_sha256"], "Test data changed"
     assert len({r["path"] for r in manifest}) == len(manifest), "Repeated image identifier"
     hashes = {}
     for entry in manifest:

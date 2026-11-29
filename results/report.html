@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Vision experiment report</title>
+    <style>body{font:16px system-ui;max-width:1250px;margin:40px auto;padding:20px;background:#f5f7f8;color:#152c38}h1{font-size:38px}img{width:100%}.scroll{overflow:auto}table{border-collapse:collapse;background:white}td,th{padding:12px;border:1px solid #d4dee1;white-space:nowrap}code{background:#e6eef0}a{color:#176b78}</style>
+    <h1>MicroDroneBench experiment report</h1>
+    <p>Kaggle lmnhnht125/eurosat v1; real EuroSAT RGB satellite imagery; honors supplied Zhou split (validation used only for calibration)</p><p><strong>CPU host measurements. No drone hardware, flight, or battery lifetime claims.</strong></p>
+    <p>Train/calibration/test: {&#x27;train&#x27;: 2965, &#x27;calibration&#x27;: 1217, &#x27;test&#x27;: 1818}. Seed 17. Input preprocessing: resize to 32×32, RGB/255 or digits grayscale/16, NCHW.</p>
+    <img src="comparison.png" alt="Comparison of accuracy, latency and file size"><div class="scroll"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>name</th>
+      <th>accuracy</th>
+      <th>correct</th>
+      <th>test_samples</th>
+      <th>accuracy_95ci</th>
+      <th>p50_ms</th>
+      <th>p95_ms</th>
+      <th>p99_ms</th>
+      <th>throughput_fps</th>
+      <th>peak_rss_mib</th>
+      <th>model_bytes</th>
+      <th>runtime</th>
+      <th>provider</th>
+      <th>threads</th>
+      <th>model_sha256</th>
+      <th>within_budget</th>
+      <th>pareto</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>tiny-fp32</td>
+      <td>0.6216</td>
+      <td>1130</td>
+      <td>1818</td>
+      <td>[0.599033, 0.643578]</td>
+      <td>0.0266</td>
+      <td>0.0305</td>
+      <td>0.0405</td>
+      <td>35747.3378</td>
+      <td>186.8867</td>
+      <td>17207</td>
+      <td>1.32.0</td>
+      <td>[CPUExecutionProvider]</td>
+      <td>1</td>
+      <td>a7698fefd06394d588f16cbc6e892dd87f610d1fe9e75812e0c9d9cbc0e7fe9c</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>wide-fp32</td>
+      <td>0.7074</td>
+      <td>1286</td>
+      <td>1818</td>
+      <td>[0.686037, 0.72783]</td>
+      <td>0.1678</td>
+      <td>0.2234</td>
+      <td>0.3234</td>
+      <td>5733.9267</td>
+      <td>187.5078</td>
+      <td>76477</td>
+      <td>1.32.0</td>
+      <td>[CPUExecutionProvider]</td>
+      <td>1</td>
+      <td>64db4bb6c05f24f555ada5981e083eff52ef2a229d67ec09677ab966b80da14a</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>depthwise-fp32</td>
+      <td>0.6513</td>
+      <td>1184</td>
+      <td>1818</td>
+      <td>[0.62906, 0.672833]</td>
+      <td>0.0848</td>
+      <td>0.1952</td>
+      <td>0.2217</td>
+      <td>9276.1510</td>
+      <td>186.8516</td>
+      <td>26757</td>
+      <td>1.32.0</td>
+      <td>[CPUExecutionProvider]</td>
+      <td>1</td>
+      <td>222d0463df7acab310a846ebfa4981db3c1018cff7b020f218f54849017aa5be</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table></div>
+    <p>Timing: batch size 1, CPUExecutionProvider, 1 intra-op threads, 30 warm-ups, 3 rounds × 300 timed forwards. Includes Python-to-runtime call overhead; excludes decoding, resizing and network time. Throughput uses measured loop wall time.</p>
+    <p>RSS is sampled every 2 ms in each fresh worker and includes Python, runtime, model, test arrays and native libraries. Very short peaks may be missed. CPU utilization is process CPU time divided by timing wall time ×100 (100% = one full core).</p>
+    <p>Accuracy Wilson intervals describe test-set sampling uncertainty, not geographic generalization. Image-level splits may share nearby locations. Pareto uses accuracy, p95 latency and file size. Budgets filter measured results; they do not emulate constrained hardware or enforce memory caps.</p>
+    <p>Energy is null unless an accessible Linux package RAPL counter is present. RAPL readings include other package activity; they are not total board or drone energy. FP16 CPU execution may promote operations and can be slower.</p>
+    <p><a href="summary.json">Raw summary</a> · <a href="manifest.json">Split manifest</a> · <a href="config.json">Configuration</a> · <a href="environment.txt">Package versions</a></p></html>

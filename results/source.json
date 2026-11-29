@@ -1,0 +1,11 @@
+{
+  "dataset": "lmnhnht125/eurosat",
+  "version": 1,
+  "source": "https://www.kaggle.com/datasets/lmnhnht125/eurosat",
+  "archive_sha256": "ae26c96220519003f8439b8a897d31397813a1f4b9847c8ae773743c171e5b17",
+  "upstream": "https://github.com/phelber/EuroSAT",
+  "license": "MIT; retain upstream attribution",
+  "task": "10-class satellite land-cover classification",
+  "scope": "Satellite imagery, not drone-captured footage or navigation ground truth",
+  "images_root": ".datasets/eurosat/2750"
+}

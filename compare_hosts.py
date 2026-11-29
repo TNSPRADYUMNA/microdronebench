@@ -15,6 +15,8 @@ if __name__ == "__main__":
     configs = [json.loads((folder / "config.json").read_text()) for folder in (left, right)]
     if configs[0]["manifest_sha256"] != configs[1]["manifest_sha256"]:
         p.error("Test manifests differ; comparisons must use the same data")
+    if configs[0]["test_data_sha256"] != configs[1]["test_data_sha256"]:
+        p.error("Test arrays differ")
     a, b = (pd.read_json(folder / "summary.json") for folder in (left, right))
     merged = a.merge(b, on=["name", "model_sha256"], suffixes=("_reference", "_target"))
     if len(merged) != len(a) or len(merged) != len(b):

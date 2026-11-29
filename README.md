@@ -102,3 +102,15 @@ python -m pytest -q
 Tests cover disjoint repeatable splits, Pareto trade-offs, confidence interval boundaries, RAPL wrap/missing data and unsafe archives. GitHub Actions also trains and measures all three models on the digits smoke dataset. The real Kaggle study is recorded separately in `results/`. See [EXPERIMENTS.md](EXPERIMENTS.md) for measured results.
 
 Tech stack: Python 3.11, PyTorch, ONNX, ONNX Runtime, OpenCV, NumPy, pandas, scikit-learn, psutil, Matplotlib, pytest, optional Docker.
+
+## Measured Kaggle study
+
+| Candidate | Test accuracy | p50 ms | p95 ms | ONNX KiB | Peak RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| tiny-fp32 | 62.16% | 0.0266 | 0.0305 | 16.80 | 186.89 |
+| wide-fp32 | 70.74% | 0.1678 | 0.2234 | 74.68 | 187.51 |
+| depthwise-fp32 | 65.13% | 0.0848 | 0.1952 | 26.13 | 186.85 |
+
+![Measured CPU comparison](results/comparison.png)
+
+See [the experiment report](EXPERIMENTS.md) for the fixed protocol, raw evidence and limitations.

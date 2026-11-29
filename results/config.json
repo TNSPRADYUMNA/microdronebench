@@ -1,0 +1,40 @@
+{
+  "images": ".datasets/eurosat/2750",
+  "output": "C:\\Users\\tvsma\\OneDrive\\Documents\\ChatGPT\\atic\\microdronebench\\runs\\verified",
+  "epochs": 30,
+  "seed": 17,
+  "limit_per_class": 600,
+  "rounds": 3,
+  "iterations": 300,
+  "threads": 1,
+  "latency_budget_ms": 5,
+  "memory_budget_mib": 512,
+  "model_budget_kib": 256,
+  "mode": "benchmark",
+  "source": "Kaggle lmnhnht125/eurosat v1; real EuroSAT RGB satellite imagery; honors supplied Zhou split (validation used only for calibration)",
+  "classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "split_counts": {
+    "train": 2965,
+    "calibration": 1217,
+    "test": 1818
+  },
+  "manifest_sha256": "62571088feee5189f260856a471cb99104d4a27ebdcae815cf25031cafcc1b23",
+  "python": "3.11.14 (main, Jan 14 2026, 19:28:21) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "utc": "2026-11-29T17:39:35Z",
+  "scope": "CPU host measurements; no flight, battery, or drone validation",
+  "test_data_sha256": "df3fac16f647846ed532f51bdba1271a3d61127f3b668fe87a7cbc6516a58493",
+  "replay_of": "C:\\Users\\tvsma\\OneDrive\\Documents\\ChatGPT\\atic\\microdronebench\\runs\\kaggle-eurosat"
+}

@@ -6,6 +6,7 @@ import platform
 import shutil
 import subprocess
 import sys
+import time
 
 from labcore import digest, pareto_flags, report, save_json
 
@@ -21,16 +22,21 @@ if __name__ == "__main__":
     config = json.loads((source / "config.json").read_text())
     if digest(source / "manifest.json") != config["manifest_sha256"]:
         p.error("Manifest checksum mismatch")
+    if digest(source / "test.npz") != config["test_data_sha256"]:
+        p.error("Test array checksum mismatch")
     original = json.loads((source / "summary.json").read_text())
     for row in original:
         if digest(source / (row["name"] + ".onnx")) != row["model_sha256"]:
             p.error("Model checksum mismatch")
     out.mkdir(parents=True, exist_ok=False)
-    for name in ("manifest.json", "test.npz", "environment.txt", "source.json"):
+    for name in ("manifest.json", "test.npz", "source.json"):
         if (source / name).exists():
             shutil.copy2(source / name, out / name)
+    from importlib.metadata import distributions
+    (out / "environment.txt").write_text("\n".join(sorted(f"{d.metadata['Name']}=={d.version}" for d in distributions())), encoding="utf-8")
     config.update(platform=platform.platform(), cpu=platform.processor(), threads=args.threads,
-                  replay_of=str(source), python=sys.version)
+                  replay_of=str(source), python=sys.version, output=str(out),
+                  utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     save_json(out / "config.json", config)
     rows = []
     for original_row in original:
@@ -47,6 +53,12 @@ if __name__ == "__main__":
         rows.append(row)
     for row, flag in zip(rows, pareto_flags(rows)):
         row["pareto"] = flag
+    if config["mode"] == "optimize":
+        baseline = rows[0]
+        for row in rows:
+            row["accuracy_change_pp"] = (row["accuracy"]-baseline["accuracy"])*100
+            row["latency_speedup"] = baseline["p50_ms"]/row["p50_ms"]
+            row["size_reduction_percent"] = (1-row["model_bytes"]/baseline["model_bytes"])*100
     save_json(out / "summary.json", rows)
     report(out, rows)
     print(out / "report.html")

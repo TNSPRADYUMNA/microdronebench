@@ -217,6 +217,9 @@ def run_experiment(mode, args):
     versions = "\n".join(sorted(f"{d.metadata['Name']}=={d.version}" for d in distributions()))
     (out / "environment.txt").write_text(versions, encoding="utf-8")
     np.savez(out / "test.npz", x=x[splits["test"]], y=y[splits["test"]])
+    config = json.loads((out / "config.json").read_text())
+    config["test_data_sha256"] = digest(out / "test.npz")
+    save_json(out / "config.json", config)
     kinds = ["tiny", "wide", "depthwise"] if mode == "benchmark" else ["wide"]
     paths = []
     for kind in kinds:
